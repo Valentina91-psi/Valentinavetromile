@@ -1,119 +1,639 @@
-<meta charset="UTF-8" />
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dott.ssa Valentina Vetromile | Psicologa e Analista del Comportamento a Salerno</title>
-    <meta name="description" content="Dott.ssa Valentina Vetromile, Psicologa Clinica e Analista del Comportamento a Salerno (Via Diego Taiani 29) e online. Supporto individuale, parent training e valutazione cognitiva." />
-    <meta name="description" content="Dott.ssa Valentina Vetromile, Psicologa Clinica e Analista del Comportamento a Salerno (Via Diego Taiani 29) e online. Consulenze individuali, supporto genitoriale e valutazione cognitiva." />
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Dott.ssa Valentina Vetromile, Psicologa Clinica e Analista del Comportamento a Salerno (Via Diego Taiani 29) e online. Consulenze individuali, psicoterapia di coppia, supporto genitoriale e valutazione cognitiva." />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-cream: #f9f6f1;
+            --bg-ivory: #fffdfa;
+            --dark: #1a1a1a;
+            --gold: #c5b895;
+            --gold-light: #e7dec7;
+            --bronze: #5a4d2f;
+            --text-main: #222222;
+            --text-muted: #5a554c;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1ebe5d;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--dark);
+            color: var(--bg-cream);
+            text-align: center;
+            padding: 2.2rem 1rem 2rem;
+            border-bottom: 4px solid var(--gold);
+        }
+        .header-inner { max-width: 800px; margin: 0 auto; }
+        .logo {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            background-color: #ffffff;
+            padding: 0.45rem;
+            border-radius: 50%;
+            margin-bottom: 0.7rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.3rem;
+            margin: 0;
+        }
+        header .subtitle {
+            font-size: 1.1rem;
+            margin: 0.35rem 0 0.8rem;
+            font-style: italic;
+            color: var(--gold);
+        }
+        .location-pill {
+            display: inline-block;
+            font-size: 0.82rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--bg-cream);
+            border: 1px solid rgba(197, 184, 149, 0.55);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        /* NAVIGAZIONE */
+        nav {
+            background: var(--gold);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.1rem;
+            padding: 0.75rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.96rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            transition: background-color 0.25s ease;
+        }
+        nav a:hover { background: rgba(26, 26, 26, 0.12); }
+
+        /* LAYOUT */
+        .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+        .container.narrow { max-width: 820px; }
+        .band { padding: 3.8rem 0; }
+        .band-light {
+            background: var(--bg-ivory);
+            border-top: 1px solid #efe8d8;
+            border-bottom: 1px solid #efe8d8;
+        }
+        .band-cream { background: var(--bg-cream); }
+
+        .section-heading { margin-bottom: 2rem; }
+        .section-heading.center { text-align: center; }
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--bronze);
+            margin-bottom: 0.3rem;
+        }
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin: 0;
+            line-height: 1.25;
+        }
+        .section-intro {
+            max-width: 640px;
+            margin: 0.6rem auto 0;
+            color: var(--text-muted);
+            font-size: 1.03rem;
+        }
+
+        /* HERO */
+        .hero-wrapper { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
+        .hero-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+            background: var(--dark);
+        }
+        .hero-img { width: 100%; height: 430px; object-fit: cover; display: block; }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(20, 18, 15, 0.88) 0%, rgba(20, 18, 15, 0.65) 55%, rgba(20, 18, 15, 0.25) 100%);
+        }
+        .hero-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2.8rem;
+            max-width: 640px;
+            color: #ffffff;
+        }
+        .hero-kicker {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .hero-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin: 0 0 0.8rem;
+            color: #ffffff;
+        }
+        .hero-text p { font-size: 1.08rem; margin: 0 0 1.5rem; color: #f2ede2; }
+
+        /* PULSANTI */
+        .cta-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .cta-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.85rem 1.55rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+            text-align: center;
+        }
+        .cta-button:hover { background: var(--bronze); color: #fffdfa; transform: translateY(-2px); }
+        .cta-button.dark { background: var(--dark); color: var(--gold); }
+        .cta-button.dark:hover { background: var(--bronze); color: #fffdfa; }
+        .cta-button.whatsapp { background: var(--whatsapp); color: #111111; }
+        .cta-button.whatsapp:hover { background: var(--whatsapp-hover); color: #000000; }
+        .full-width { width: 100%; }
+
+        /* CHI SONO */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .profile-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 4px solid var(--gold);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+            display: block;
+        }
+        .about-text p { margin-top: 0; margin-bottom: 0.95rem; font-size: 1.03rem; }
+        .portal-box { margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--gold-light); }
+        .portal-label { display: block; font-size: 0.9rem; font-weight: 700; color: var(--bronze); margin-bottom: 0.6rem; }
+        .portal-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        .portal-badge {
+            display: inline-block;
+            background: var(--bg-cream);
+            color: var(--bronze);
+            border: 1.5px solid var(--gold);
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .portal-badge:hover { background: var(--bronze); color: #fffdfa; border-color: var(--bronze); }
+
+        /* 3 STEP */
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .step-card {
+            background: var(--bg-ivory);
+            border: 1px solid var(--gold-light);
+            border-radius: 14px;
+            padding: 1.7rem 1.4rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+        .step-number {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bronze);
+            background: var(--bg-cream);
+            border: 1.5px solid var(--gold);
+            width: 44px;
+            height: 44px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            margin-bottom: 0.9rem;
+        }
+        .step-card h3 { font-family: 'Playfair Display', serif; font-size: 1.22rem; margin: 0 0 0.55rem; color: var(--dark); }
+        .step-card p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+
+        /* SERVIZI */
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.35rem; }
+        .service-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--gold-light);
+            border-top: 4px solid var(--gold);
+            border-radius: 14px;
+            padding: 1.6rem 1.4rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--bg-ivory);
+            border: 1px solid var(--gold);
+            color: var(--bronze);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.95rem;
+        }
+        .service-icon svg { width: 22px; height: 22px; }
+        .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin: 0 0 0.55rem; color: var(--dark); }
+        .service-card p { margin: 0; font-size: 0.96rem; color: var(--text-muted); }
+
+        /* FAQ */
+        .faq-list { display: flex; flex-direction: column; gap: 0.85rem; }
+        .faq-item {
+            background: var(--bg-ivory);
+            border: 1px solid var(--gold-light);
+            border-radius: 12px;
+            padding: 1.05rem 1.3rem;
+        }
+        .faq-item summary { font-weight: 700; color: var(--dark); cursor: pointer; font-size: 1.02rem; }
+        .faq-item p { margin: 0.75rem 0 0; color: var(--text-muted); font-size: 0.96rem; }
+
+        /* PRENOTA & CONTATTI */
+        .booking-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: start; }
+        .booking-form { display: flex; flex-direction: column; gap: 0.85rem; }
+        .booking-form label { font-weight: 700; color: var(--bronze); font-size: 0.95rem; }
+        .booking-form input, .booking-form textarea {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #ffffff;
+        }
+        .booking-form input:focus, .booking-form textarea:focus { outline: 2px solid var(--bronze); border-color: transparent; }
+        .privacy-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 400 !important;
+        }
+        .privacy-check input[type="checkbox"] { width: auto; margin-top: 0.25rem; }
+
+        .contact-card {
+            background: var(--bg-cream);
+            border: 1px solid var(--gold-light);
+            border-radius: 16px;
+            padding: 1.7rem;
+        }
+        .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin: 0 0 1rem; color: var(--dark); }
+        .contact-list { list-style: none; padding: 0; margin: 0 0 1.3rem; display: flex; flex-direction: column; gap: 0.95rem; }
+        .contact-list a { color: var(--bronze); font-weight: 700; text-decoration: none; }
+        .contact-list a:hover { text-decoration: underline; }
+        .muted { font-size: 0.88rem; color: var(--text-muted); }
+        .map-embed { margin-top: 1.25rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--gold); }
+        .map-embed iframe { width: 100%; height: 210px; border: 0; display: block; }
+
+        /* WHATSAPP FISSO */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--whatsapp);
+            color: #111111;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.8rem 1.25rem;
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+            z-index: 200;
+            font-size: 0.96rem;
+        }
+        .floating-whatsapp:hover { background: var(--whatsapp-hover); }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 4.6rem;
+            background: var(--dark);
+            color: var(--gold);
+            font-size: 0.92rem;
+        }
+        footer p { margin: 0.3rem 0; }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 860px) {
+            .about-grid, .booking-layout, .steps-grid { grid-template-columns: 1fr; }
+            .profile-photo { max-width: 220px; margin: 0 auto; }
+            .about-text { text-align: center; }
+            .portal-links { justify-content: center; }
+        }
+        @media screen and (max-width: 680px) {
+            header { padding: 1.7rem 1rem; }
+            header h1 { font-size: 1.8rem; }
+            nav { gap: 0.2rem 0.4rem; padding: 0.5rem 0.4rem; }
+            nav a { font-size: 0.88rem; padding: 0.4rem 0.5rem; }
+            .hero-wrapper { margin: 1.2rem auto; padding: 0 1rem; }
+            .hero-img { height: 220px; }
+            .hero-overlay { display: none; }
+            .hero-text {
+                position: static;
+                max-width: 100%;
+                padding: 1.5rem 1.2rem;
+                text-align: center;
+                align-items: center;
+            }
+            .hero-text h2 { font-size: 1.6rem; }
+            .cta-group { width: 100%; flex-direction: column; }
+            .cta-button { width: 100%; }
+            .band { padding: 2.6rem 0; }
+            .container { padding: 0 1.1rem; }
+            .services { grid-template-columns: 1fr; }
+            .floating-whatsapp { bottom: 14px; right: 14px; padding: 0.7rem 1.05rem; font-size: 0.92rem; }
+        }
+    </style>
 </head>
 <body>
-@@ -17,6 +17,7 @@ <h1>Dott.ssa Valentina Vetromile</h1>
+    <header>
+        <div class="header-inner">
+            <img src="Logo.jpg" alt="Logo Dott.ssa Valentina Vetromile Psicologa" class="logo" />
+            <h1>Dott.ssa Valentina Vetromile</h1>
+            <p class="subtitle">Psicologa Clinica · Analista del Comportamento</p>
+            <span class="location-pill">Studio a Salerno · Consulenze Online</span>
+        </div>
+    </header>
+
     <nav aria-label="Menu principale">
         <a href="#chi-sono">Chi sono</a>
+        <a href="#come-funziona">Come lavoriamo</a>
         <a href="#servizi">Servizi</a>
         <a href="#faq">FAQ</a>
         <a href="#prenota">Prenota</a>
         <a href="#contatti">Contatti</a>
     </nav>
-@@ -35,40 +36,77 @@ <h2>Benvenutə nel mio studio</h2>
 
-    <section id="chi-sono">
-        <h2>Chi sono</h2>
-        <p>Sono una psicologa clinica con esperienza nell'analisi del comportamento (ABA), specializzanda in psicoterapia strategica. Ricevo presso il mio studio a <strong>Salerno</strong> e <strong>online</strong>, offrendo supporto individuale, parent training e interventi rivolti a bambini, adolescenti e famiglie.</p>
-        <div class="about-grid">
-            <img src="valentina.jpg" alt="Dott.ssa Valentina Vetromile Psicologa Clinica a Salerno" class="profile-photo" />
-            <div class="about-text">
-                <p>Sono la <strong>Dott.ssa Valentina Vetromile</strong>, Psicologa Clinica con esperienza nell'Analisi del Comportamento (ABA) e specializzanda in Psicoterapia Strategica.</p>
-                <p>Nel mio lavoro accompagno adulti, bambini, adolescenti e famiglie attraverso percorsi mirati e personalizzati, unendo ascolto empatico e strumenti pratici per affrontare momenti di difficoltà emotiva, relazionale ed educativa.</p>
-                <p>Ricevo in presenza presso il mio studio a <strong>Salerno</strong> (Via Diego Taiani 29) e <strong>online</strong> in videochiamata.</p>
+    <main>
+        <!-- HERO -->
+        <section id="hero" class="hero-wrapper">
+            <div class="hero-card">
+                <img src="studio.jpg" alt="Studio di psicologia a Salerno della Dott.ssa Valentina Vetromile" class="hero-img" />
+                <div class="hero-overlay"></div>
+                <div class="hero-text">
+                    <span class="hero-kicker">Benvenutə nel mio studio</span>
+                    <h2>Uno spazio di ascolto e strumenti concreti per ritrovare il tuo equilibrio</h2>
+                    <p>Percorsi psicologici personalizzati per adulti, coppie, bambini, adolescenti e famiglie a Salerno e online.</p>
+                    <div class="cta-group">
+                        <a href="#prenota" class="cta-button">Prenota un primo colloquio</a>
+                        <a href="https://wa.me/393275599699?text=Buongiorno%20Dott.ssa%20Vetromile,%20vorrei%20informazioni%20per%20una%20consulenza." target="_blank" rel="noopener noreferrer" class="cta-button whatsapp">Scrivimi su WhatsApp</a>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="directory-box">
-        <h3>Presenza su Portali Professionali</h3>
-        <p>
-            Puoi consultare il mio profilo professionale e le recensioni verificabili anche su 
-            <a href="https://www.psicologi-italia.it" target="_blank" rel="noopener noreferrer">
-                Psicologi-Italia.it
-            </a>.
-        </p>
-        <h3>Profili Verificati su Portali Professionali</h3>
-        <p>Puoi consultare la mia scheda professionale, le aree di intervento e le recensioni dei pazienti anche su:</p>
-        <div class="portal-links">
-            <a href="https://www.miodottore.it/profilo/valentina-vetromile" target="_blank" rel="noopener noreferrer" class="portal-badge">MioDottore.it</a>
-            <a href="https://www.guidapsicologi.it/procard/valentina-vetromile" target="_blank" rel="noopener noreferrer" class="portal-badge">GuidaPsicologi.it</a>
-            <a href="https://www.psicologi-italia.it/psicologo/valentina-vetromile.html" target="_blank" rel="noopener noreferrer" class="portal-badge">Psicologi-Italia.it</a>
-        </div>
-    </section>
+        <!-- CHI SONO -->
+        <section id="chi-sono" class="band band-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Profilo Professionale</span>
+                    <h2>Chi sono</h2>
+                </div>
+                <div class="about-grid">
+                    <img src="Vale.2.jpg" alt="Dott.ssa Valentina Vetromile Psicologa Clinica a Salerno" class="profile-photo" />
+                    <div class="about-text">
+                        <p>Sono la <strong>Dott.ssa Valentina Vetromile</strong>, Psicologa Clinica con esperienza nell'<strong>Analisi del Comportamento (ABA)</strong> e specializzanda in <strong>Psicoterapia Strategica</strong>.</p>
+                        <p>Nel mio lavoro accompagno adulti, coppie, bambini, adolescenti e famiglie attraverso percorsi mirati e costruiti su misura, unendo un ascolto empatico e privo di giudizio a strumenti pratici per affrontare momenti di blocco emotivo, ansia, difficoltà relazionali o sfide educative.</p>
+                        <p>Credo in un intervento chiaro, collaborativo e rispettoso dei tempi di ciascuna persona. Ricevo in presenza presso il mio studio a <strong>Salerno</strong> (Via Diego Taiani 29) e <strong>online</strong> in videochiamata.</p>
 
-    <section id="servizi">
-        <h2>I miei servizi</h2>
-        <div class="services">
-            <div class="service-card">
-                <h3>Consulenze psicologiche individuali</h3>
-                <p>Supporto personalizzato per affrontare difficoltà emotive, ansia, stress relazionale e momenti di cambiamento nella vita.</p>
-                <p>Supporto personalizzato per adulti e giovani adulti per affrontare ansia, stress, blocchi emotivi, difficoltà relazionali e momenti di cambiamento nella vita.</p>
+                        <div class="portal-box">
+                            <span class="portal-label">Profili professionali verificati:</span>
+                            <div class="portal-links">
+                                <a href="https://www.miodottore.it/profilo/valentina-vetromile" target="_blank" rel="noopener noreferrer" class="portal-badge">MioDottore.it</a>
+                                <a href="https://www.guidapsicologi.it/procard/valentina-vetromile" target="_blank" rel="noopener noreferrer" class="portal-badge">GuidaPsicologi.it</a>
+                                <a href="https://www.psicologi-italia.it/psicologo/valentina-vetromile.html" target="_blank" rel="noopener noreferrer" class="portal-badge">Psicologi-Italia.it</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="service-card">
-                <h3>Supporto genitoriale e Parent Training</h3>
-                <p>Spazi di ascolto, strategie pratiche e accompagnamento per affrontare le sfide educative e relazionali in famiglia.</p>
-                <p>Spazi di ascolto, strategie educative concrete e accompagnamento per sostenere i genitori nelle sfide quotidiane e relazionali in famiglia.</p>
-            </div>
-            <div class="service-card">
-                <h3>Valutazione cognitiva e interventi ABA</h3>
-                <p>Somministrazione di test specifici per comprendere il funzionamento cognitivo e progettare percorsi mirati per bambini e adolescenti.</p>
-                <h3>Valutazione cognitiva</h3>
-                <p>Somministrazione di test specifici per comprendere il profilo e il funzionamento cognitivo in età evolutiva e individuare punti di forza e aree di potenziamento.</p>
-            </div>
-            <div class="service-card">
-                <h3>Interventi basati sull'Analisi del Comportamento (ABA)</h3>
-                <p>Percorsi individualizzati rivolti a bambini e adolescenti per promuovere autonomie, comunicazione, regolazione emotiva e competenze sociali.</p>
-            </div>
-            <div class="service-card">
-                <h3>Consulenza psicologica online</h3>
-                <p>Colloqui in videochiamata su piattaforma riservata, pensati per chi vive fuori Salerno o preferisce svolgere gli incontri da casa con la stessa cura dello studio.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="faq">
-        <h2>Domande Frequenti</h2>
-        <div class="faq-list">
-            <details class="faq-item">
-                <summary>Come si svolge il primo colloquio?</summary>
-                <p>Il primo incontro ha una finalità conoscitiva: serve ad accogliere la tua richiesta, inquadrare la situazione e definire insieme gli obiettivi e le modalità del percorso più adatto.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Quanto dura una seduta?</summary>
-                <p>Ogni colloquio individuale o di supporto genitoriale ha una durata di circa 50 minuti.</p>
-            </details>
-            <details class="faq-item">
-                <summary>È possibile svolgere i colloqui online?</summary>
-                <p>Sì, ricevo sia in studio a Salerno (Via Diego Taiani 29) sia online tramite videochiamata, garantendo la massima riservatezza.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Le sedute sono detraibili fiscalmente?</summary>
-                <p>Sì, trattandosi di prestazioni sanitarie, la fattura emessa è detraibile al 19% nella dichiarazione dei redditi se pagata con metodo tracciabile (bancomat, carta o bonifico).</p>
-            </details>
-        </div>
-    </section>
+        <!-- COME LAVORIAMO -->
+        <section id="come-funziona" class="band band-cream">
+            <div class="container">
+                <div class="section-heading center">
+                    <span class="eyebrow">Il percorso</span>
+                    <h2>Come lavoriamo insieme</h2>
+                    <p class="section-intro">Iniziare un percorso psicologico è un passo importante: ecco come si articola in tre semplici fasi.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Primo contatto</h3>
+                        <p>Mi scrivi su WhatsApp o tramite il modulo qui sotto indicandomi la tua disponibilità e se preferisci incontrarmi in studio a Salerno oppure online.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>Colloquio conoscitivo</h3>
+                        <p>Dedichiamo il primo incontro ad ascoltare la tua richiesta, inquadrare il momento che stai vivendo e definire insieme gli obiettivi del lavoro.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Percorso su misura</h3>
+                        <p>Avviamo un intervento mirato e concreto, calibrato sulle tue esigenze individuali, di coppia, familiari o di sviluppo del bambino.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section id="prenota">
-        <h2>Prenota una consulenza</h2>
-        <p>Compila il modulo per richiedere un primo colloquio conoscitivo in studio a Salerno oppure online.</p>
-        <p>Scrivimi direttamente su WhatsApp per una risposta rapida oppure compila il modulo qui sotto per richiedere un appuntamento in studio a Salerno o online.</p>
-        <form action="https://formspree.io/f/yourFormID" method="POST" class="booking-form">
-            <label for="name">Nome e Cognome</label>
-            <input type="text" id="name" name="name" placeholder="Es. Mario Rossi" required />
-@@ -90,14 +128,18 @@ <h2>Prenota una consulenza</h2>
+        <!-- SERVIZI -->
+        <section id="servizi" class="band band-light">
+            <div class="container">
+                <div class="section-heading center">
+                    <span class="eyebrow">Ambiti di intervento</span>
+                    <h2>I miei servizi</h2>
+                    <p class="section-intro">Interventi clinici ed educativi rivolti ad adulti, coppie, genitori, bambini e adolescenti.</p>
+                </div>
+                <div class="services">
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4.5-3.2-8-6.4-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5c0 4.1-3.5 7.3-8 10.5z"/></svg>
+                        </div>
+                        <h3>Consulenze psicologiche individuali</h3>
+                        <p>Supporto personalizzato per adulti e giovani adulti per affrontare ansia, stress, blocchi emotivi, difficoltà relazionali e momenti di cambiamento nella vita.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Psicoterapia di coppia</h3>
+                        <p>Uno spazio protetto e imparziale per migliorare la comunicazione, superare crisi, conflitti ricorrenti o momenti di cambiamento nella relazione.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Supporto genitoriale e Parent Training</h3>
+                        <p>Spazi di ascolto, strategie educative concrete e accompagnamento per sostenere i genitori nelle sfide quotidiane e relazionali in famiglia.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </div>
+                        <h3>Valutazione cognitiva</h3>
+                        <p>Somministrazione di test specifici per comprendere il profilo e il funzionamento cognitivo in età evolutiva e individuare punti di forza e aree di potenziamento.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                        <h3>Interventi basati sull'Analisi del Comportamento (ABA)</h3>
+                        <p>Percorsi individualizzati rivolti a bambini e adolescenti per promuovere autonomie, comunicazione, regolazione emotiva e competenze sociali.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        </div>
+                        <h3>Consulenza psicologica online</h3>
+                        <p>Colloqui in videochiamata su piattaforma riservata, pensati per chi vive fuori Salerno o preferisce svolgere gli incontri da casa con la stessa cura dello studio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section id="contatti">
-        <h2>Contatti e Studio</h2>
-        <p><strong>Studio:</strong> <a href="https://maps.google.com/?q=Via+Diego+Taiani+29+Salerno" target="_blank" rel="noopener noreferrer">Via Diego Taiani 29, Salerno</a> (e consulenze online)</p>
-        <p><strong>Studio:</strong> <a href="https://maps.google.com/?q=Via+Diego+Taiani+29+Salerno" target="_blank" rel="noopener noreferrer">Via Diego Taiani 29, Salerno (SA)</a> · Ricevo anche online</p>
-        <p><strong>Telefono / WhatsApp:</strong> <a href="tel:+393275599699">327 559 9699</a></p>
-        <p><strong>Email:</strong> <a href="mailto:valentinavetromile.psi@gmail.com">valentinavetromile.psi@gmail.com</a></p>
-    </section>
+        <!-- FAQ -->
+        <section id="faq" class="band band-cream">
+            <div class="container narrow">
+                <div class="section-heading center">
+                    <span class="eyebrow">Informazioni utili</span>
+                    <h2>Domande Frequenti</h2>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Come si svolge il primo colloquio?</summary>
+                        <p>Il primo incontro ha una finalità conoscitiva: serve ad accogliere la tua richiesta, inquadrare la situazione e definire insieme gli obiettivi e le modalità del percorso più adatto.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Quanto dura una seduta?</summary>
+                        <p>Ogni colloquio individuale o di supporto genitoriale ha una durata di circa 50 minuti.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>È possibile svolgere i colloqui online?</summary>
+                        <p>Sì, ricevo sia in studio a Salerno (Via Diego Taiani 29) sia online tramite videochiamata, garantendo la massima riservatezza.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Le sedute sono detraibili fiscalmente?</summary>
+                        <p>Sì, trattandosi di prestazioni sanitarie, la fattura emessa è detraibile al 19% nella dichiarazione dei redditi se pagata con metodo tracciabile (bancomat, carta o bonifico).</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRENOTA & CONTATTI -->
+        <section id="prenota" class="band band-light">
+            <div class="container">
+                <div class="booking-layout">
+                    <div>
+                        <div class="section-heading">
+                            <span class="eyebrow">Appuntamenti</span>
+                            <h2>Prenota una consulenza</h2>
+                            <p>Compila il modulo per richiedere un appuntamento in studio a Salerno o online, oppure scrivimi direttamente su WhatsApp per una risposta rapida.</p>
+                        </div>
+                        <form action="https://formspree.io/f/yourFormID" method="POST" class="booking-form">
+                            <label for="name">Nome e Cognome</label>
+                            <input type="text" id="name" name="name" placeholder="Es. Mario Rossi" required />
+
+                            <label for="email">Email o Numero di Telefono</label>
+                            <input type="text" id="email" name="email" placeholder="Per essere ricontattatə" required />
+
+                            <label for="message">Richiesta / Preferenze orari (in studio o online)</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+
+                            <label class="privacy-check">
+                                <input type="checkbox" name="privacy" required />
+                                <span>Acconsento al trattamento dei dati personali esclusivamente per essere ricontattatə in merito alla richiesta (GDPR).</span>
+                            </label>
+
+                            <button type="submit" class="cta-button dark full-width">Invia richiesta</button>
+                        </form>
+                    </div>
+
+                    <div id="contatti" class="contact-card">
+                        <h3>Contatti e Studio</h3>
+                        <ul class="contact-list">
+                            <li>
+                                <strong>Indirizzo Studio:</strong><br />
+                                <a href="https://maps.google.com/?q=Via+Diego+Taiani+29+Salerno" target="_blank" rel="noopener noreferrer">Via Diego Taiani 29, Salerno (SA)</a><br />
+                                <span class="muted">Si riceve su appuntamento in studio e online</span>
+                            </li>
+                            <li>
+                                <strong>Telefono / WhatsApp:</strong><br />
+                                <a href="tel:+393275599699">327 559 9699</a>
+                            </li>
+                            <li>
+                                <strong>Email:</strong><br />
+                                <a href="mailto:valentinavetromile.psi@gmail.com">valentinavetromile.psi@gmail.com</a>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/393275599699?text=Buongiorno%20Dott.ssa%20Vetromile,%20vorrei%20informazioni%20per%20una%20consulenza." target="_blank" rel="noopener noreferrer" class="cta-button whatsapp full-width">Contatta su WhatsApp</a>
+
+                        <div class="map-embed">
+                            <iframe
+                                title="Mappa Studio Dott.ssa Valentina Vetromile Via Diego Taiani 29 Salerno"
+                                src="https://maps.google.com/maps?q=Via%20Diego%20Taiani%2029,%20Salerno&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <a href="https://wa.me/393275599699?text=Buongiorno%20Dott.ssa%20Vetromile,%20vorrei%20informazioni%20per%20una%20consulenza." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Contatta su WhatsApp">
         WhatsApp
@@ -121,7 +641,6 @@
 
     <footer>
         <p>&copy; 2026 Dott.ssa Valentina Vetromile · Psicologa Clinica</p>
-        <p>Iscrizione Albo degli Psicologi della Regione Campania n. [INSERISCI NUMERO] · P.IVA [INSERISCI P.IVA]</p>
         <p>Iscritta all'Ordine degli Psicologi della Regione Campania · Albo n. 9684 · P.IVA 05987550653</p>
     </footer>
 </body>
